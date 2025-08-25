@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Railway Support</title>
+  <link rel="stylesheet" href="SignUp_LogIn_Form.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(90deg, #e2e2e2, #c9d6ff);
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .support-container {
+      width: 900px;
+      background: #fff;
+      border-radius: 30px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, .2);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .left-panel {
+      width: 55%;
+      padding: 40px;
+      background: #7494ec;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left-panel h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .left-panel p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .info-icons {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    .info-icons i {
+      margin-right: 10px;
+    }
+
+    .right-panel {
+      width: 45%;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Profile Icon */
+    .profile-icon {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 36px;
+      color: #333;
+      text-decoration: none;
+      z-index: 1002;
+    }
+
+    .chatbot-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #7494ec;
+      color: #fff;
+      border: none;
+      padding: 15px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      z-index: 1001;
+    }
+
+    .chatbot-panel {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 360px;
+      background: #f4f6ff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      animation: slideUp 0.3s ease-out;
+      z-index: 1000;
+    }
+
+    .chatbot-panel.active {
+      display: flex;
+    }
+
+    .chatbot-panel h3 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .chatbot-panel label {
+      font-size: 14px;
+      margin-top: 6px;
+      color: #444;
+    }
+
+    .chatbot-panel input,
+    .chatbot-panel select,
+    .chatbot-panel textarea {
+      margin-bottom: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      outline: none;
+    }
+
+    .chatbot-panel textarea {
+      resize: vertical;
+    }
+
+    .chatbot-panel .button-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .chatbot-panel button {
+      width: 48%;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      background-color: #4473f5;
+    }
+
+    .chatbot-panel button[type="submit"] {
+      background: #7494ec;
+    }
+
+    .chatbot-panel button.reset {
+      background: #e74c3c;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="myprofile.html" class="profile-icon" target="_blank">
+    <i class='bx bxs-user-circle'></i>
+  </a>
+  <div class="support-container">
+    <div class="left-panel">
+      <h1>Indian Railway Support</h1>
+      <p>Need help? Our chatbot is here to help you report issues like electrical faults, cleanliness problems, and
+        damages. Just click the chatbot icon and fill out the form to submit your complaint.</p>
+      <h2>About Indian Railways</h2>
+      <p>Indian Railways is one of the world’s largest and busiest rail networks, operating under the Ministry of
+        Railways, Government of India. Established in 1853, it plays a vital role in connecting the length and breadth
+        of the country, carrying over 23 million passengers and more than 3 million tonnes of freight daily.</p>
+      <p>
+        With a network spanning more than 67,000 kilometers, Indian Railways not only supports economic development and
+        regional connectivity but also reflects the cultural diversity of India. From high-speed trains like Vande
+        Bharat to scenic routes through the Himalayas and Western Ghats, the Indian Railways experience is both
+        practical and iconic.
+        As part of its modernization drive, Indian Railways is focusing on cleaner energy, digitization, smart
+        ticketing, improved passenger services, and infrastructure development, aiming to become a world-class,
+        future-ready transportation system.
+      </p>
+    </div>
+    <div class="right-panel">
+      <img src="./images/download.png" alt="Indian Railways" width="200">
+    </div>
+  </div>
+
+  <button class="chatbot-button" id="toggleChatbot">
+    <i class='bx bx-message-detail'></i>
+  </button>
+
+  <div class="chatbot-panel" id="chatbotPanel">
+    <div id="chatbotMessages"
+      style="height: 300px; overflow-y: auto; font-size: 14px; color: #333; margin-bottom: 10px;"></div>
+    <div id="chatbotInputArea"></div>
+  </div>
+
+  <script>
+    document.addEventListener("keydown", evt => {
+      if (evt.key === "Enter") evt.preventDefault();
+    });
+    const toggle = document.getElementById('toggleChatbot');
+    const panel = document.getElementById('chatbotPanel');
+    const messages = document.getElementById('chatbotMessages');
+    const inputArea = document.getElementById('chatbotInputArea');
+
+    toggle.addEventListener('click', () => {
+      panel.classList.toggle('active');
+      if (panel.classList.contains('active')) startChat();
+    });
+
+    let step = 0, complaint = {};
+    const steps = [
+      { text: "How can I help you?", options: ["Register Complaint", "Show Info"] },
+      { text: "Please enter your PNR number:", key: "prn_number" },
+      { text: "Please enter your contact number:", key: "contact" },
+      { text: "Please enter your name:", key: "name" },
+      { text: "Describe the issue:", key: "description" },
+      { text: "Upload an image:", key: "image", type: "file", accept: "image/*" },
+      { text: "Upload an audio file:", key: "audio", type: "file", accept: "audio/*" },
+      { text: "Review and submit your complaint?", submit: true }
+    ];
+
+    function startChat() {
+      step = 0; complaint = {}; messages.innerHTML = ''; inputArea.innerHTML = ''; nextStep();
+    }
+
+    function nextStep() {
+      const cur = steps[step]; addMessage(cur.text, 'bot'); inputArea.innerHTML = '';
+      if (cur.options) return renderOptions(cur);
+      if (cur.type === 'file') return renderFileInput(cur);
+      if (cur.submit) return renderSubmitButton();
+      renderTextInput(cur);
+    }
+
+    function renderOptions(cur) {
+      cur.options.forEach(opt => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = opt;
+        btn.onclick = () => {
+          addMessage(opt, 'user');
+          if (step === 0 && opt.includes('Show')) { addMessage('Indian Railways is a state-owned enterprise and the fourth largest national railway system in the world by size, operated by the Ministry of Railways. It manages a vast network, including 19 zones and 70 divisions. With over 1.4 million employees, it\'s a major employer in India and the world. Indian Railways plays a crucial role in the country\'s economic development, transporting both passengers and freight. ', 'bot'); return; }
+          complaint[cur.key] = opt; step++; nextStep();
+        };
+        inputArea.appendChild(btn);
+      });
+    }
+
+    function renderFileInput(cur) {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = cur.accept;
+      inp.onchange = () => { complaint[cur.key] = inp.files[0]; addMessage(`Uploaded ${inp.files[0].name}`, 'user'); step++; nextStep(); };
+      inputArea.appendChild(inp);
+    }
+
+    function renderSubmitButton() {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Submit';
+      btn.onclick = () => {
+        console.log('Submitting', complaint);
+        submitComplaint();
+      };
+      inputArea.appendChild(btn);
+    }
+
+    function renderTextInput(cur) {
+      const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'Type here...';
+      inp.onkeydown = e => { if (e.key === 'Enter' && inp.value.trim()) { addMessage(inp.value, 'user'); complaint[cur.key] = inp.value.trim(); step++; nextStep(); } };
+      inputArea.appendChild(inp); inp.focus();
+    }
+
+    function addMessage(txt, sender) {
+      const d = document.createElement('div'); d.textContent = txt;
+      d.style.textAlign = sender === 'user' ? 'right' : 'left'; messages.appendChild(d); messages.scrollTop = messages.scrollHeight;
+    }
+
+    function submitComplaint() {
+      const fd = new FormData();['prn_number', 'contact', 'name', 'description'].forEach(k => fd.append(k, complaint[k] || ''));
+      if (complaint.image) fd.append('image', complaint.image);
+      if (complaint.audio) fd.append('audio', complaint.audio);
+      fetch('http://127.0.0.1:8000/complaints/register', { method: 'POST', body: fd })
+        .then(res => res.json()).then(data => alert(`Complaint submitted! Type: ${data.complaint_type}`, 'bot'))
+        .catch(e => addMessage('Submission failed', 'bot'));
+    }
+  </script>
+</body>
+
+</html>

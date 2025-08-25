@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up / Log In Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f6f6f6; }
+        .container { max-width: 400px; margin: 80px auto; background: #fff; padding: 32px 24px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);}
+        h2 { text-align: center; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; }
+        input, select { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button, .btn { background: #1976d2; color: #fff; border: none; padding: 10px 18px; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover, .btn:hover { background: #125ea6; }
+        .switch-link { color: #1976d2; cursor: pointer; text-decoration: underline; }
+        .social-btns { display: flex; gap: 8px; margin: 12px 0; }
+        .social-btn { flex: 1; background: #eee; color: #444; border: none; padding: 8px 0; border-radius: 4px; cursor: pointer; }
+        .top-right-admin { position: absolute; top: 18px; right: 36px; }
+        .top-right-admin .btn { margin-left: 8px; padding: 7px 16px; font-size: 15px; background: #388e3c; }
+        .top-right-admin .btn:first-child { background: #1976d2; }
+        /* Modal Styles */
+        .modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.25); z-index: 1000; }
+        .modal { background: #fff; max-width: 420px; margin: 80px auto; padding: 32px 28px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); position: relative; }
+        .modal-close { position: absolute; top: 12px; right: 18px; font-size: 22px; color: #888; cursor: pointer; }
+        @media (max-width: 500px) {
+            .container, .modal { max-width: 98vw; padding: 18px 6vw; }
+            .top-right-admin { top: 10px; right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Top-Right Buttons -->
+    <div class="top-right-admin">
+        <a href="#" class="btn" id="adminLoginBtn">Admin Login</a>
+        <a href="#" class="btn" id="adminRegisterBtn">Admin Register</a>
+    </div>
+
+    <!-- Main User Form Container -->
+    <div class="container" id="mainFormContainer">
+        <h2 id="formTitle">User Login</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="userLoginEmail">Username</label>
+                <input type="text" id="userLoginEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="userLoginPassword">Password</label>
+                <input type="password" id="userLoginPassword" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <div style="margin: 16px 0; text-align: center;">
+            or login with social platforms
+            <div class="social-btns">
+                <button class="social-btn">Google</button>
+                <button class="social-btn">Facebook</button>
+            </div>
+        </div>
+        <div style="text-align: center;">
+            Don't have an account?
+            <span class="switch-link" id="showRegister">Register</span>
+        </div>
+    </div>
+
+    <!-- User Register Form (hidden by default) -->
+    <div class="container" id="registerFormContainer" style="display:none;">
+        <h2>User Register</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="userFullName">Username</label>
+                <input type="text" id="userFullName" required>
+            </div>
+            <div class="form-group">
+                <label for="userEmail">Email</label>
+                <input type="email" id="userEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="userPassword">Password</label>
+                <input type="password" id="userPassword" required>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+        <div style="margin: 16px 0; text-align: center;">
+            or register with social platforms
+            <div class="social-btns">
+                <button class="social-btn">Google</button>
+                <button class="social-btn">Facebook</button>
+            </div>
+        </div>
+        <div style="text-align: center;">
+            Already have an account?
+            <span class="switch-link" id="showLogin">Login</span>
+        </div>
+    </div>
+
+    <!-- Admin Registration Modal -->
+    <div class="modal-bg" id="adminRegisterModalBg">
+        <div class="modal">
+            <span class="modal-close" id="closeAdminRegisterModal">&times;</span>
+            <h2>Admin Registration</h2>
+            <form id="adminRegisterForm">
+                <div class="form-group">
+                    <label for="adminFullName">Full Name</label>
+                    <input type="text" id="adminFullName" name="adminFullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminEmpID">Employee ID</label>
+                    <input type="text" id="adminEmpID" name="adminEmpID" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminEmail">Email Address</label>
+                    <input type="email" id="adminEmail" name="adminEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPhone">Phone Number (optional)</label>
+                    <input type="tel" id="adminPhone" name="adminPhone">
+                </div>
+                <div class="form-group">
+                    <label for="adminDept">Department</label>
+                    <select id="adminDept" name="adminDept" required>
+                        <option value="">-- Select Department --</option>
+                        <option value="Damage">Technical</option>
+                        <option value="Garbage">Customer Support</option>
+                        <option value="Cleaning">Cleanliness</option>
+                        <option value="Electrical">Security</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" name="adminUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" name="adminPassword" required>
+                </div>
+                <button type="submit">Register as Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal (Simple for demonstration) -->
+    <div class="modal-bg" id="adminLoginModalBg">
+        <div class="modal">
+            <span class="modal-close" id="closeAdminLoginModal">&times;</span>
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminLoginUsername">Username</label>
+                    <input type="text" id="adminLoginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminLoginPassword">Password</label>
+                    <input type="password" id="adminLoginPassword" required>
+                </div>
+                <button type="submit">Login as Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Toggle between user login and register forms
+        document.getElementById('showRegister').onclick = function() {
+            document.getElementById('mainFormContainer').style.display = 'none';
+            document.getElementById('registerFormContainer').style.display = 'block';
+        };
+        document.getElementById('showLogin').onclick = function() {
+            document.getElementById('registerFormContainer').style.display = 'none';
+            document.getElementById('mainFormContainer').style.display = 'block';
+        };
+
+        // Admin Register Modal
+        const adminRegisterBtn = document.getElementById('adminRegisterBtn');
+        const adminRegisterModalBg = document.getElementById('adminRegisterModalBg');
+        const closeAdminRegisterModal = document.getElementById('closeAdminRegisterModal');
+        adminRegisterBtn.onclick = function(e) {
+            e.preventDefault();
+            adminRegisterModalBg.style.display = 'block';
+        };
+        closeAdminRegisterModal.onclick = function() {
+            adminRegisterModalBg.style.display = 'none';
+        };
+        window.onclick = function(event) {
+            if (event.target === adminRegisterModalBg) adminRegisterModalBg.style.display = 'none';
+            if (event.target === adminLoginModalBg) adminLoginModalBg.style.display = 'none';
+        };
+
+        // Admin Login Modal
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminLoginModalBg = document.getElementById('adminLoginModalBg');
+        const closeAdminLoginModal = document.getElementById('closeAdminLoginModal');
+        adminLoginBtn.onclick = function(e) {
+            e.preventDefault();
+            adminLoginModalBg.style.display = 'block';
+        };
+        closeAdminLoginModal.onclick = function() {
+            adminLoginModalBg.style.display = 'none';
+        };
+
+        document.getElementById('adminRegisterForm').onsubmit = function(e) {
+            e.preventDefault();
+            const adminData = {
+                username: document.getElementById('adminUsername').value,
+                password: document.getElementById('adminPassword').value
+            };
+            localStorage.setItem('admin', JSON.stringify(adminData));
+            alert("Admin registered!");
+            adminRegisterModalBg.style.display = 'none';
+        };
+
+        document.getElementById('adminLoginForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const username = document.getElementById('adminLoginUsername').value;
+        const password = document.getElementById('adminLoginPassword').value;
+
+        const response = await fetch('http://127.0.0.1:8000/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            localStorage.setItem('adminDept', data.department);
+            window.location.href = "admin.html";
+        } else {
+            alert("Invalid admin credentials");
+        }
+    };
+
+        document.getElementById('registerForm').onsubmit = async function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById('userFullName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const password = document.getElementById('userPassword').value.trim();
+
+            const res = await fetch('http://127.0.0.1:8000/user/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, password })
+            });
+
+            if (res.ok) {
+                alert('Registration successful!');
+                document.getElementById('registerFormContainer').style.display = 'none';
+                document.getElementById('mainFormContainer').style.display = 'block';
+            } else {
+                const error = await res.json();
+                alert('Registration failed: ' + (error.detail || 'Something went wrong.'));
+            }
+        };
+
+        // User Login Handler
+        document.getElementById('loginForm').onsubmit = async function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('userLoginEmail').value.trim();
+            const password = document.getElementById('userLoginPassword').value.trim();
+
+            const res = await fetch('http://127.0.0.1:8000/user/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: email, password })
+            });
+
+            if (res.ok) {
+                alert('Login successful!');
+                window.location.href = "home.html";
+            } else {
+                const error = await res.json();
+                alert('Login failed: ' + (error.detail || 'Invalid credentials'));
+            }
+        };
+</script>
+
+</body>
+</html>

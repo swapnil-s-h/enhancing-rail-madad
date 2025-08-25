@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Complaints Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Chart.js for the statistical graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: #f7f8fa;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .login-container, .dashboard-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.07);
+      padding: 30px 40px;
+    }
+    .login-container {
+      max-width: 400px;
+    }
+    h2 {
+      text-align: center;
+      color: #4666e5;
+    }
+    .form-group {
+      margin: 18px 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #444;
+    }
+    input[type="text"], input[type="password"], input[type="date"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 7px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 10px 28px;
+      border: none;
+      border-radius: 7px;
+      background: #4666e5;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button.secondary {
+      background: #e54b4b;
+      margin-left: 10px;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .complaints-list {
+      margin-bottom: 32px;
+    }
+    .complaint-item {
+      background: #f1f4fb;
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      border-left: 5px solid #4666e5;
+    }
+    .complaint-item:hover {
+      background: #eaf0ff;
+    }
+    .complaint-card {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      box-shadow: 0 0 30px rgba(0,0,0,0.18);
+      border-radius: 16px;
+      width: 400px;
+      max-width: 95vw;
+      z-index: 1000;
+      padding: 30px 25px 20px 25px;
+    }
+    .complaint-card h3 {
+      margin-top: 0;
+      color: #4666e5;
+    }
+    .complaint-card .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 18px;
+      font-size: 22px;
+      color: #888;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.16);
+      z-index: 900;
+    }
+    .remark-group {
+      margin-top: 18px;
+    }
+
+    #cardDetails {
+      overflow: auto;
+      max-height: 50vh;
+    }
+
+    #complaintsChart {
+      background: #fff;
+      border-radius: 12px;
+      margin: 0 auto;
+      display: block;
+      max-width: 500px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.06);
+      padding: 24px;
+    }
+    @media (max-width: 600px) {
+      .dashboard-container, .login-container { padding: 10px; }
+      .complaint-card { width: 98vw; }
+      .filter-bar { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-container" id="dashboardContainer">
+  <h2>Complaints Admin Panel</h2>
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div>
+      <label for="filter-mobile">Mobile No.</label>
+      <input type="text" id="filter-mobile" placeholder="Mobile No.">
+    </div>
+    <div>
+      <label for="filter-prn">PRN No.</label>
+      <input type="text" id="filter-prn" placeholder="PRN No.">
+    </div>
+    <div>
+      <label for="filter-date">Date</label>
+      <input type="date" id="filter-date">
+    </div>
+    <button onclick="applyFilter()">Filter</button>
+    <button class="secondary" onclick="resetFilter()">Reset</button>
+  </div>
+
+  <!-- Complaints List -->
+  <div class="complaints-list" id="complaintsList"></div>
+
+  <!-- Complaint Detail Card -->
+  <div class="overlay" id="overlay"></div>
+  <div class="complaint-card" id="complaintCard">
+    <button class="close-btn" onclick="closeCard()">&times;</button>
+    <h3>Complaint Details</h3>
+    <div id="cardDetails"></div>
+    <div class="remark-group">
+      <label for="remark">Remark</label>
+      <input type="text" id="remark" placeholder="Add your remark..." style="width:100%;padding:7px 10px;border-radius:6px;border:1px solid #ccc;">
+    </div>
+    <div style="margin-top:18px;">
+      <button onclick="updateStatus('Resolved')">Submit</button>
+      <button class="secondary" onclick="updateStatus('Pending')">Pending</button>
+    </div>
+  </div>
+
+  <!-- Statistical Graph -->
+  <h2 style="margin-top:40px;">Complaints Status</h2>
+  <canvas id="complaintsChart" width="400" height="300"></canvas>
+</div>
+
+<script>
+  const dept = localStorage.getItem('adminDept'); // Read department
+  if (!dept) {
+    alert("Access denied. Please login.");
+    window.location.href = "login.html";
+  }
+
+  let complaints = [];
+
+  fetch("http://127.0.0.1:8000/admin/complaints")
+    .then(res => res.json())
+    .then(data => {
+      complaints = data.complaints.filter(c => c.complaint_type.toLowerCase() === dept);
+      filteredComplaints = complaints.slice();
+      renderComplaints();
+      renderChart();
+    });
+
+    console.log(complaints);
+  let filteredComplaints = complaints.slice();
+  let selectedComplaint = null;
+    
+
+  // Filter logic
+  function applyFilter() {
+    const mobile = document.getElementById('filter-mobile').value.trim();
+    const prn = document.getElementById('filter-prn').value.trim();
+    const date = document.getElementById('filter-date').value;
+    filteredComplaints = complaints.filter(c => {
+      return (!mobile || c.mobile.includes(mobile)) &&
+             (!prn || c.prn.includes(prn)) &&
+             (!date || c.date === date);
+    });
+    renderComplaints();
+    renderChart();
+  }
+  function resetFilter() {
+    document.getElementById('filter-mobile').value = '';
+    document.getElementById('filter-prn').value = '';
+    document.getElementById('filter-date').value = '';
+    filteredComplaints = complaints.slice();
+    renderComplaints();
+    renderChart();
+  }
+
+  function renderComplaints() {
+    console.log(filteredComplaints);
+    const listDiv = document.getElementById('complaintsList');
+    if (filteredComplaints.length === 0) {
+      listDiv.innerHTML = "<p>No complaints found.</p>";
+      return;
+    }
+    listDiv.innerHTML = '';
+    filteredComplaints.forEach(c => {
+      const item = document.createElement('div');
+      item.className = 'complaint-item';
+
+      // Normalize path to forward slashes for use in HTML
+      const imagePath = c.image_path ? c.image_path.replace(/\\/g, '/') : null;
+      console.log(imagePath);
+
+      item.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 10px;">
+          ${imagePath ? `<img src="http://127.0.0.1:8000/${imagePath}" alt="Complaint Image" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">` : ''}
+          <div onclick="openCard('${c.id}')" style="cursor: pointer;">
+            <strong>${c.complaint_type}</strong> |
+            ${c.name} |
+            ${c.contact} |
+            ${c.prn_number} |
+            ${new Date(c.timestamp).toLocaleDateString()} |
+            <b style="color:${c.status==='Resolved'?'green':'red'}">${c.status}</b>
+          </div>
+        </div>
+      `;
+      listDiv.appendChild(item);
+    });
+  }
+
+
+  // function renderComplaints() {
+  //   console.log(filteredComplaints);
+  //   const listDiv = document.getElementById('complaintsList');
+  //   if (filteredComplaints.length === 0) {
+  //     listDiv.innerHTML = "<p>No complaints found.</p>";
+  //     return;
+  //   }
+  //   listDiv.innerHTML = '';
+  //   filteredComplaints.forEach(c => {
+  //     const item = document.createElement('div');
+  //     item.className = 'complaint-item';
+  //     item.innerHTML = `
+  //       <strong>${c.complaint_type}</strong> |
+  //       ${c.name} |
+  //       ${c.contact} |
+  //       ${c.prn_number} |
+  //       ${new Date(c.timestamp).toLocaleDateString()} |
+  //       <b style="color:${c.status==='Resolved'?'green':'red'}">
+  //         ${c.status}
+  //       </b>
+  //     `;
+  //     item.onclick = () => openCard(c.id);
+  //     listDiv.appendChild(item);
+  //   });
+  // }
+
+  function openCard(id) {
+  selectedComplaint = complaints.find(c => c.id === id);
+  if (!selectedComplaint) return;
+  document.getElementById('cardDetails').innerHTML = `
+    <p><strong>Name:</strong> ${selectedComplaint.name}</p>
+    <p><strong>Contact:</strong> ${selectedComplaint.contact}</p>
+    <p><strong>PRN:</strong> ${selectedComplaint.prn_number}</p>
+    <p><strong>Date:</strong> ${new Date(selectedComplaint.timestamp).toLocaleString()}</p>
+    <p><strong>Type:</strong> ${selectedComplaint.complaint_type}</p>
+    <img src="http://127.0.0.1:8000/${selectedComplaint.image_path.replace(/\\/g, '/')}" alt="Complaint Image" style="width: 160px; height: 160px; object-fit: cover; border-radius: 8px;" />
+    <p><strong>Description:</strong> ${selectedComplaint.description || '-'}</p>
+    <p><strong>Status:</strong> 
+      <span style="color:${selectedComplaint.status==='Resolved'?'green':'red'}">
+        ${selectedComplaint.status}
+      </span>
+    </p>
+    <p><strong>Remark:</strong> ${selectedComplaint.remark || '-'}</p>
+  `;
+  document.getElementById('remark').value = selectedComplaint.remark || '';
+  document.getElementById('complaintCard').style.display = 'block';
+  document.getElementById('overlay').style.display = 'block';
+}
+
+
+  function closeCard() {
+    document.getElementById('complaintCard').style.display = 'none';
+    document.getElementById('overlay').style.display = 'none';
+    selectedComplaint = null;
+  }
+
+  // Update status (Resolved/Pending) and add remark
+  function updateStatus(newStatus) {
+    if (!selectedComplaint) return;
+    const remark = document.getElementById('remark').value.trim();
+
+    fetch("http://127.0.0.1:8000/admin/update", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        complaint_id: selectedComplaint.id,
+        status: newStatus,
+        remark: remark
+      })
+    })
+    .then(res => {
+      if (!res.ok) throw new Error("Failed to update complaint");
+      selectedComplaint.status = newStatus;
+      selectedComplaint.remark = remark;
+      renderComplaints();
+      renderChart();
+      closeCard();
+    })
+    .catch(err => alert("Error updating complaint: " + err.message));
+  }
+
+
+  // Render chart
+  let chartInstance = null;
+  function renderChart() {
+    const resolved = filteredComplaints.filter(c => c.status === 'Resolved').length;
+    const pending = filteredComplaints.filter(c => c.status === 'Pending').length;
+    const ctx = document.getElementById('complaintsChart').getContext('2d');
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Resolved', 'Pending'],
+        datasets: [{
+          label: 'Number of Complaints',
+          data: [resolved, pending],
+          backgroundColor: ['green', 'red']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          title: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true, ticks: { stepSize: 1 } }
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>

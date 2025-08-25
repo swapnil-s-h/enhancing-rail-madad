@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+  <link rel="stylesheet" href="SignUp_LogIn_Form.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(90deg, #e2e2e2, #c9d6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .profile-container {
+      background: #fff;
+      padding: 30px;
+      width: 500px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-header i {
+      font-size: 60px;
+      color: #7494ec;
+    }
+
+    .profile-header h2 {
+      margin: 10px 0 0;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .profile-details {
+      margin-top: 20px;
+    }
+
+    .profile-details p {
+      font-size: 16px;
+      margin: 8px 0;
+      color: #555;
+    }
+
+    .last-complaint {
+      margin-top: 30px;
+      background: #f4f6ff;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .last-complaint h4 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .last-complaint p {
+      font-size: 14px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-container">
+    <div class="profile-header">
+      <i class='bx bxs-user-circle'></i>
+      <h2>tejasDesale</h2>
+    </div>
+
+    <div class="profile-details">
+      <p><strong>Email:</strong> tejas@gmail.com</p>
+      <p><strong>Mobile:</strong> +91 9876543210</p>
+      <p><strong>PRN Number:</strong> 1234567890</p>
+    </div>
+
+    <div class="last-complaint">
+      <h4>Last Complaint Submitted:</h4>
+      <p><strong>Type:</strong> Cleanliness</p>
+      <p><strong>Date:</strong> 2025-05-07</p>
+      <p><strong>Description:</strong> Unclean toilets, need to clean.</p>
+    </div>
+    <div class="last-complaint">
+      <p><strong>Type:</strong> Garbage</p>
+      <p><strong>Date:</strong> 2025-05-07</p>
+      <p><strong>Description:</strong> Unclean coach, garbage under seats.</p>
+    </div>
+    <div class="last-complaint">
+      <p><strong>Type:</strong> Electrical</p>
+      <p><strong>Date:</strong> 2025-05-07</p>
+      <p><strong>Description:</strong> Charging sockets are not working.</p>
+    </div>
+  </div>
+  </div>
+  </div>
+  <script>
+    // const user = JSON.parse(localStorage.getItem('userProfile'));
+
+    // if (!user) {
+    //   alert("Not logged in. Redirecting to login page...");
+    //   window.location.href = "login.html";
+    // } else {
+    //   document.querySelector('.profile-header h2').innerText = user.username;
+    //   document.querySelector('.profile-details p').innerHTML = `<strong>Email:</strong> ${user.email}`;
+    // }
+  </script>
+</body>
+</html>

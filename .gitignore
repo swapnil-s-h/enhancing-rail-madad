@@ -1,0 +1,45 @@
+# COMPLETE SOLUTION: Remove git history and start fresh
+
+# Step 1: Create .gitignore file
+echo "# Virtual Environment" > .gitignore
+echo "venv/" >> .gitignore
+echo "venv39/" >> .gitignore
+echo "env/" >> .gitignore
+echo "__pycache__/" >> .gitignore
+echo "*.pyc" >> .gitignore
+echo "" >> .gitignore
+echo "# Large model files" >> .gitignore
+echo "*.keras" >> .gitignore
+echo "*.h5" >> .gitignore
+echo "*.pkl" >> .gitignore
+echo "*.model" >> .gitignore
+echo "saved_model/" >> .gitignore
+echo "" >> .gitignore
+echo "# IDE files" >> .gitignore
+echo ".vscode/" >> .gitignore
+echo ".idea/" >> .gitignore
+echo "" >> .gitignore
+echo "# OS files" >> .gitignore
+echo ".DS_Store" >> .gitignore
+echo "Thumbs.db" >> .gitignore
+
+# Step 2: Remove .git folder and start fresh
+rmdir /s .git
+
+# Step 3: Initialize new git repository
+git init
+
+# Step 4: Add remote origin
+git remote add origin https://github.com/swapnil-s-h/enhancing-rail-madad.git
+
+# Step 5: Add all files (respecting .gitignore)
+git add .
+
+# Step 6: Check what will be committed (should not include venv39/ or .keras files)
+git status
+
+# Step 7: Commit
+git commit -m "Initial commit: Rail Madad AI-powered complaint management system"
+
+# Step 8: Push to GitHub
+git push -u origin master --force

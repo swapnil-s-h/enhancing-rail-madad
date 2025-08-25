@@ -1,0 +1,32 @@
+# Web Framework
+fastapi==0.95.2
+uvicorn==0.22.0
+
+# Core AI Libraries
+numpy==1.24.3
+pandas==1.5.3
+scikit-learn==1.2.2
+
+# Computer Vision
+opencv-python==4.8.1.78
+Pillow==9.5.0
+
+# PyTorch (CPU only)
+torch==2.0.1
+torchvision==0.15.2
+torchaudio==2.0.2
+
+# TensorFlow
+tensorflow==2.13.0
+
+# Label Studio SDK
+label-studio-sdk==0.0.28
+
+# Utilities
+python-multipart==0.0.6
+requests==2.31.0
+
+openai-whisper==20231117
+transformers==4.38.0
+mysql-connector-python==9.0.0
+passlib[bcrypt]==1.7.4
